@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Drive Video Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📹 Google Drive Video Manager</h1>
+            <div class="auth-section">
+                <button id="authBtn" class="btn btn-primary">Login sa Google Drive</button>
+                <button id="logoutBtn" class="btn btn-secondary" style="display:none;">Logout</button>
+                <span id="userEmail" class="user-email"></span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="section upload-section" id="uploadSection" style="display:none;">
+                <h2>Upload Video</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept="video/*" style="display:none;">
+                    <div class="upload-placeholder">
+                        <p>🎬 Drag at drop dito o click para pumili ng video</p>
+                    </div>
+                </div>
+                <div id="uploadProgress" class="progress-bar" style="display:none;">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p id="uploadStatus" class="status-text"></p>
+            </section>
+
+            <!-- Video List Section -->
+            <section class="section videos-section" id="videosSection" style="display:none;">
+                <div class="section-header">
+                    <h2>Mga Videos sa Drive</h2>
+                    <button id="refreshBtn" class="btn btn-small">🔄 Refresh</button>
+                </div>
+                <div id="videoList" class="video-list">
+                    <p class="loading">Loading videos...</p>
+                </div>
+            </section>
+
+            <!-- Auth Required Message -->
+            <section class="section" id="authRequired">
+                <p class="message-box auth-message">
+                    🔐 Mag-login gamit ang iyong Google account para simulan
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Google Drive Video Manager | Secure Video Management</p>
+        </footer>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <video id="videoPlayer" width="100%" controls style="margin: 20px 0;">
+                Your browser does not support the video tag.
+            </video>
+            <div class="modal-actions">
+                <a id="downloadBtn" href="#" download class="btn btn-primary">📥 Download</a>
+                <button id="deleteBtn" class="btn btn-danger">🗑️ Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://apis.google.com/js/api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
